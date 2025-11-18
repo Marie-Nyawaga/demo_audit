@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TathminiAI - AI Audit Revolution for Kenya</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body { font-family: system-ui,sans-serif; background:#0a0a0a !important; color:#f5f5f5 !important; overflow:hidden; }
+
+    .slides-wrapper {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide { width:100%; height:100%; padding:60px 80px; position:absolute; top:0; left:0; background:#0d0d0d !important; overflow-y:auto; display:none; transition:opacity 0.3s ease; color:#f5f5f5 !important; }
+
+    .slide.show {
+      display: block;
+    }
+
+    .slide-num {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    .slide-num .curr {
+      color: #6366f1;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #14b8a6;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #a5b4fc, #38bdf8, #14b8a6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #f9fafb;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      color: #9ca3af;
+      max-width: 900px;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .large-text {
+      font-size: 1.3rem;
+      color: #9ca3af;
+      max-width: 960px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: #9ca3af;
+      max-width: 960px;
+      margin-bottom: 16px;
+    }
+
+    .tagline {
+      font-size: 1.5rem;
+      color: #a5b4fc;
+      font-weight: 500;
+      margin-bottom: 32px;
+      font-style: italic;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin: 30px 0;
+      max-width: 1000px;
+    }
+
+    .stat-box {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.05));
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #6366f1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .pain-box {
+      background: rgba(239, 68, 68, 0.05);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .pain-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .pain-box h4 {
+      color: #fca5a5;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .highlight {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.1));
+      border: 2px solid rgba(99, 102, 241, 0.3);
+      border-radius: 16px;
+      padding: 28px;
+      margin: 30px 0;
+      max-width: 1000px;
+    }
+
+    .highlight p {
+      color: #f9fafb;
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .quote {
+      background: rgba(20, 184, 166, 0.05);
+      border-left: 4px solid #14b8a6;
+      padding: 20px 30px;
+      margin: 30px 0;
+      font-style: italic;
+    }
+
+    .quote p {
+      color: #a5b4fc;
+      font-size: 1.3rem;
+      margin: 0;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      max-width: 960px;
+    }
+
+    li {
+      padding-left: 28px;
+      position: relative;
+      margin-bottom: 14px;
+      color: #9ca3af;
+      font-size: 1.1rem;
+    }
+
+    li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: #6366f1;
+      font-weight: 700;
+    }
+
+    li strong {
+      color: #f9fafb;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .pill {
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-size: 0.85rem;
+      color: #a5b4fc;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .feature-box {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.08), rgba(99, 102, 241, 0.08));
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .feature-num {
+      display: inline-flex;
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .feature-box h4 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #f9fafb;
+    }
+
+    .feature-box ul {
+      margin-top: 10px;
+    }
+
+    .feature-box li {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-box li::before {
+      content: '→';
+      color: #14b8a6;
+    }
+
+    .persona {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(20, 184, 166, 0.05));
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 12px;
+      padding: 28px;
+      margin: 30px 0;
+      max-width: 900px;
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #14b8a6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .persona h4 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .role {
+      color: #14b8a6;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .nav-controls {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #f9fafb;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(99, 102, 241, 0.4);
+      border-color: #6366f1;
+    }
+
+    .nav-hint {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.85rem;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    @media (max-width: 1024px) {
+      .slide {
+        padding: 40px;
+      }
+      h1 { font-size: 2.5rem; }
+      h2 { font-size: 2rem; }
+      .stats-grid, .pain-grid, .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="slides-wrapper">
+  
+  <!-- Slide 1 -->
+  <div class="slide show">
+    <div class="slide-num"><span class="curr">1</span> / 9</div>
+    <p class="eyebrow">Monday Morning, Nairobi</p>
+    <h1>It's 6:47 AM.<br/>Samuel is already drowning.</h1>
+    <p class="tagline">"There has to be a better way..."</p>
+    <p class="large-text">
+      <strong>Samuel Mwangi</strong> is a mid-tier audit partner in Nairobi. His firm serves 30+ SMEs, NGOs, and SACCOs. 
+      Right now, he's staring at 15,000 Mpesa transactions in Excel, manually checking each one against bank statements 
+      and invoices that arrived as scanned PDFs last Friday.
+    </p>
+    <p class="large-text">
+      His audit junior quit last month. The engagement is due in 10 days. And the client just called asking about 
+      "donor compliance for the Q4 grant disbursement."
+    </p>
+    <div class="highlight">
+      <p>This is not a story about one partner. This is the reality for hundreds of audit firms across Kenya.</p>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <div class="slide-num"><span class="curr">2</span> / 9</div>
+    <p class="eyebrow">The Audit Crisis in Kenya</p>
+    <h2>The Manual Audit Trap</h2>
+    <p class="subtitle">
+      For mid-tier firms serving Kenyan SMEs, NGOs, and SACCOs, the audit process hasn't evolved. 
+      It's still slow, manual, and dominated by Excel.
+    </p>
+    
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-val">60%</div>
+        <div class="stat-label">Time on Manual Testing</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">30%</div>
+        <div class="stat-label">Chasing Documents</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">20%</div>
+        <div class="stat-label">Report Formatting</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">0%</div>
+        <div class="stat-label">Strategic Analysis</div>
+      </div>
+    </div>
+    
+    <div class="pain-grid">
+      <div class="pain-box">
+        <div class="pain-icon">📊</div>
+        <h4>Spreadsheet Hell</h4>
+        <p>Thousands of transactions checked line by line. Error-prone. Unscalable. Soul-crushing.</p>
+      </div>
+      <div class="pain-box">
+        <div class="pain-icon">📄</div>
+        <h4>Document Chase</h4>
+        <p>Weeks lost hunting for Mpesa statements, bank PDFs, invoices, and supporting docs.</p>
+      </div>
+      <div class="pain-box">
+        <div class="pain-icon">🔥</div>
+        <h4>Team Burnout</h4>
+        <p>Junior staff quit. Partners can't scale. Quality suffers under time pressure.</p>
+      </div>
+    </div>
+    
+    <div class="quote">
+      <p>"We find the fraud 6 months too late. By then, the damage is done. The board is furious. And we're blamed for not 'seeing it earlier.'"</p>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <div class="slide-num"><span class="curr">3</span> / 9</div>
+    <p class="eyebrow">Understanding the Landscape</p>
+    <h2>Why Kenya is Different</h2>
+    <p class="subtitle">
+      The audit challenges in Kenya are unique. Global tools don't understand our reality.
+    </p>
+    
+    <ul>
+      <li><strong>Mpesa-heavy economies:</strong> 70% of SME transactions flow through Mpesa. Auditors need to reconcile mobile money statements with books—but most tools don't support this.</li>
+      <li><strong>SACCO complexity:</strong> Kenya has 175+ SACCOs managing KES 600B+ in assets. They have unique loan products, share capital structures, and CBK prudential requirements.</li>
+      <li><strong>NGO donor restrictions:</strong> Multi-donor funding with strict compliance requirements. Each grant has different rules, restrictions, and reporting formats.</li>
+      <li><strong>Local accounting standards:</strong> Mix of IFRS, IPSAS, and Kenya-specific chart of accounts. Mapping between them is manual and error-prone.</li>
+      <li><strong>Document chaos:</strong> Clients submit bank statements as scanned PDFs, invoices as photos, receipts as WhatsApp images.</li>
+    </ul>
+    
+    <div class="highlight">
+      <p>Global audit software was built for American corporations with ERP systems and clean data. That's not Kenya.</p>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide">
+    <div class="slide-num"><span class="curr">4</span> / 9</div>
+    <p class="eyebrow">The Software Gap</p>
+    <h2>Why Existing Tools Don't Work</h2>
+    <p class="subtitle">Samuel has tried them all. None fit the Kenyan audit landscape.</p>
+    
+    <div class="pain-grid">
+      <div class="pain-box">
+        <h4>💰 Inflo</h4>
+        <p><strong>The Problem:</strong> $200/month per user. Generic workflows. No Mpesa support. No SACCO templates. Built for Western accounting systems.</p>
+        <p style="margin-top: 12px; color: #fca5a5;"><strong>Samuel's verdict:</strong> "Too expensive. Doesn't understand my clients."</p>
+      </div>
+      
+      <div class="pain-box">
+        <h4>📋 Caseware</h4>
+        <p><strong>The Problem:</strong> Legacy software from the 2000s. Template-driven. Manual data entry. No AI. No analytics.</p>
+        <p style="margin-top: 12px; color: #fca5a5;"><strong>Samuel's verdict:</strong> "Feels like working in 2005."</p>
+      </div>
+      
+      <div class="pain-box">
+        <h4>📊 Excel</h4>
+        <p><strong>The Problem:</strong> Flexible but error-prone. No audit trail. Breaks with large datasets. No collaboration. Version control nightmare.</p>
+        <p style="margin-top: 12px; color: #fca5a5;"><strong>Samuel's verdict:</strong> "My team lives in Excel. But it's killing us."</p>
+      </div>
+    </div>
+    
+    <div class="highlight">
+      <p>None of these tools natively support Mpesa statements, SACCO loan structures, NGO grant tracking, or Kenya's chart of accounts. Samuel is forced to "hack" workflows with Excel workarounds.</p>
+    </div>
+  </div>
+
+  <!-- Slide 5 -->
+  <div class="slide">
+    <div class="slide-num"><span class="curr">5</span> / 9</div>
+    <p class="eyebrow">The Solution</p>
+    <h1>Meet TathminiAI</h1>
+    <p class="tagline">"AI-powered audit for Africa. Faster. Smarter. Localized."</p>
+    <p class="large-text">
+      TathminiAI is a <strong>complete AI audit platform</strong> designed from the ground up for the Kenyan audit landscape. 
+      It understands Mpesa, SACCOs, NGO grants, and Kenya's chart of accounts—and turns them into structured, 
+      actionable audit evidence.
+    </p>
+    
+    <div class="pills">
+      <span class="pill">Built for Kenyan SMEs</span>
+      <span class="pill">Mpesa & SACCO Native</span>
+      <span class="pill">Donor Compliance Engine</span>
+      <span class="pill">AI + Analytics, Not Just Excel</span>
+      <span class="pill">10x Faster Than Manual</span>
+    </div>
+    
+    <div class="quote">
+      <p>"TathminiAI is not here to replace auditors. It's here to give them superpowers."</p>
+    </div>
+    
+    <p class="large-text" style="margin-top: 32px;">
+      Instead of spending weeks in Excel, Samuel's team uploads client data, asks natural language questions, 
+      and gets instant analytics, anomaly detection, and audit-ready reports.
+    </p>
+  </div>
+
+  <!-- Slide 6 -->
+  <div class="slide">
+    <div class="slide-num"><span class="curr">6</span> / 9</div>
+    <p class="eyebrow">Platform Capabilities</p>
+    <h2>What TathminiAI Does</h2>
+    <p class="subtitle">Six core capabilities working together to transform the audit process.</p>
+    
+    <div class="feature-grid">
+      <div class="feature-box">
+        <div class="feature-num">1</div>
+        <h4>Multi-Agent Anomaly Detection</h4>
+        <ul>
+          <li>Flags duplicate payments and ghost employees</li>
+          <li>Detects suspicious journal entries</li>
+          <li>Identifies over-budget accounts</li>
+          <li>Spots unusual trends in real-time</li>
+        </ul>
+      </div>
+      
+      <div class="feature-box">
+        <div class="feature-num">2</div>
+        <h4>Financial Analysis Engine</h4>
+        <ul>
+          <li>Liquidity, profitability, leverage ratios</li>
+          <li>Year-on-year variance analysis</li>
+          <li>SACCO prudential monitoring</li>
+          <li>Automated risk assessment</li>
+        </ul>
+      </div>
+      
+      <div class="feature-box">
+        <div class="feature-num">3</div>
+        <h4>Compliance Intelligence</h4>
+        <ul>
+          <li>IFRS/IPSAS mapping validation</li>
+          <li>NGO donor condition checking</li>
+          <li>SACCO CBK requirements</li>
+          <li>KRA tax compliance verification</li>
+        </ul>
+      </div>
+      
+      <div class="feature-box">
+        <div class="feature-num">4</div>
+        <h4>Document Intelligence</h4>
+        <ul>
+          <li>OCR for invoices and receipts</li>
+          <li>Mpesa PDF parsing</li>
+          <li>Auto document matching</li>
+          <li>Missing document flagging</li>
+        </ul>
+      </div>
+      
+      <div class="feature-box">
+        <div class="feature-num">5</div>
+        <h4>Client Collaboration Portal</h4>
+        <ul>
+          <li>Structured PBC lists</li>
+          <li>Secure document uploads</li>
+          <li>Real-time status tracking</li>
+          <li>Automated reminders</li>
+        </ul>
+      </div>
+      
+      <div class="feature-box">
+        <div class="feature-num">6</div>
+        <h4>Auto-Generated Reports</h4>
+        <ul>
+          <li>Draft audit memos</li>
+          <li>Management letters</li>
+          <li>Executive summaries</li>
+          <li>Donor compliance reports</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 7 -->
+  <div class="slide">
+    <div class="slide-num"><span class="curr">7</span> / 9</div>
+    <p class="eyebrow">Under the Hood</p>
+    <h2>The 6 AI Agents</h2>
+    <p class="subtitle">
+      TathminiAI uses six specialized AI agents working together like a digital audit team. 
+      Each agent is an expert in its domain.
+    </p>
+    
+    <ul>
+      <li><strong>Anomaly Detection Agent:</strong> Your fraud-hunting specialist. Scans every transaction for patterns humans would miss. Flags duplicates, ghost employees, suspicious journals.</li>
+      <li><strong>Financial Analysis Agent:</strong> Your ratio expert. Runs liquidity, profitability, and leverage analysis. Identifies material variances and highlights audit focus areas.</li>
+      <li><strong>Compliance Agent:</strong> Your regulatory watchdog. Checks IFRS/IPSAS mappings, donor conditions, and SACCO prudential ratios. Never misses a compliance breach.</li>
+      <li><strong>Document Intelligence Agent:</strong> Your document processor. Reads invoices, Mpesa statements, contracts via OCR. Matches documents to ledger and flags gaps.</li>
+      <li><strong>Report Generation Agent:</strong> Your writing assistant. Turns analytics into structured audit memos, management letters, and board-ready summaries.</li>
+      <li><strong>Supervisor Orchestrator Agent:</strong> Your AI manager. Routes questions to the right agent, combines insights, and delivers coherent answers to Samuel's queries.</li>
+    </ul>
+    
+    <div class="highlight">
+      <p>Think of it as hiring 6 specialized audit juniors who never sleep, never make calculation errors, and understand Kenyan audit context perfectly.</p>
+    </div>
+  </div>
+
+  <!-- Slide 8 -->
+  <div class="slide">
+    <div class="slide-num"><span class="curr">8</span> / 9</div>
+    <p class="eyebrow">The Transformation</p>
+    <h2>Samuel's New Reality</h2>
+    
+    <div class="persona">
+      <div class="avatar">SM</div>
+      <div>
+        <h4>Samuel Mwangi</h4>
+        <p class="role">Mid-tier Audit Partner · 8-15 staff · SMEs, NGOs & SACCOs</p>
+        <p>Now delivering more value without burning out his team or buying expensive global software.</p>
+      </div>
+    </div>
+    
+    <p class="subtitle">Here's what changed when Samuel adopted TathminiAI:</p>
+    
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-val">3 weeks</div>
+        <div class="stat-label">Became 5 Days</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">85%</div>
+        <div class="stat-label">Less Manual Testing</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">12</div>
+        <div class="stat-label">More Clients/Year</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">Zero</div>
+        <div class="stat-label">Staff Quit Last Quarter</div>
+      </div>
+    </div>
+    
+    <ul>
+      <li><strong>For Samuel's workload:</strong> His team now covers 40+ clients per year instead of 30, with the same headcount.</li>
+      <li><strong>For his SME clients:</strong> TathminiAI plugs into QuickBooks, Sage, and Mpesa exports—no forced system changes.</li>
+      <li><strong>For his NGO & SACCO portfolio:</strong> Built-in donor and prudential checks give stronger comfort to funders and regulators.</li>
+      <li><strong>For his market positioning:</strong> He brands his firm as "AI-powered" while keeping human judgment at the center.</li>
+    </ul>
+    
+    <div class="quote">
+      <p>"TathminiAI gave me back my weekends. More importantly, it gave my team their confidence back."</p>
+    </div>
+  </div>
+
+  <!-- Slide 9 -->
+  <div class="slide">
+    <div class="slide-num"><span class="curr">9</span> / 9</div>
+    <p class="eyebrow">What's Next</p>
+    <h1>Let's Prove It</h1>
+    
+    <p class="large-text">
+      TathminiAI is ready to transform Kenyan audit. But we don't want you to take our word for it.
+    </p>
+    
+    <div class="highlight">
+      <p><strong>The Pilot Challenge:</strong> Give us one SME, NGO, or SACCO client. We'll run a parallel audit—TathminiAI vs. traditional methods—and compare time spent, anomalies found, and report quality.</p>
+    </div>
+    
+    <h2 style="margin-top: 40px; font-size: 1.8rem;">What You'll Get:</h2>
+    <ul>
+      <li><strong>Faster turnaround:</strong> Complete the audit in days, not weeks</li>
+      <li><strong>Deeper insights:</strong> Find anomalies and risks that manual testing misses</li>
+      <li><strong>Better documentation:</strong> Auto-generated working papers and management letters</li>
+      <li><strong>Happier team:</strong> Your staff focus on judgment, not spreadsheets</li>
+      <li><strong>Competitive edge:</strong> Position your firm as AI-powered in the Kenyan market</li>
+    </ul>
+    
+    <div class="highlight" style="margin-top: 40px;">
+      <p>🚀 Ready to give Samuel his weekends back? Let's start with one client and show you what's possible.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="nav-hint">Use arrow keys ← → or click buttons below to navigate</div>
+
+<div class="nav-controls">
+  <button class="nav-btn" id="prevBtn">← Previous</button>
+  <button class="nav-btn" id="nextBtn">Next →</button>
+</div>
+
+<script>
+  let currentIndex = 0;
+  const allSlides = document.querySelectorAll('.slide');
+  const totalSlides = allSlides.length;
+
+  function displaySlide(index) {
+    allSlides.forEach((slide, i) => {
+      if (i === index) {
+        slide.classList.add('show');
+      } else {
+        slide.classList.remove('show');
+      }
+    });
+    currentIndex = index;
+  }
+
+  function goNext() {
+    let nextIndex = currentIndex + 1;
+    if (nextIndex >= totalSlides) {
+      nextIndex = 0;
+    }
+    displaySlide(nextIndex);
+  }
+
+  function goPrev() {
+    let prevIndex = currentIndex - 1;
+    if (prevIndex < 0) {
+      prevIndex = totalSlides - 1;
+    }
+    displaySlide(prevIndex);
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', goNext);
+  document.getElementById('prevBtn').addEventListener('click', goPrev);
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      goNext();
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      goPrev();
+    }
+  });
+
+  displaySlide(0);
+</script>
+
+</body>
+</html>
